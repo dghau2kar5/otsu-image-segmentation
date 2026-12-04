@@ -1,0 +1,24 @@
+@startuml
+skinparam style strictuml
+skinparam backgroundColor white
+autonumber
+
+actor "Người dùng" as User
+participant "Streamlit UI\n(main_app.py)" as UI
+participant "Pipeline\n(segmentation_pipeline.py)" as Pipe
+participant "Core Otsu\n(otsu.py)" as Otsu
+participant "Morphology\n(morphology.py)" as Morph
+participant "Metrics\n(metrics.py)" as Metrics
+
+User -> UI : Chọn ảnh mẫu hoặc tải ảnh lên\nvà thiết lập tham số lọc/hình thái
+UI -> Pipe : run_pipeline(image_rgb, config)
+Pipe -> Pipe : to_grayscale() & _apply_denoise()
+Pipe -> Otsu : otsu_segment(denoised, invert)
+Otsu --> Pipe : binary_raw, OtsuResult (T*, sigma_B^2, eta)
+Pipe -> Morph : _apply_morphology(binary_raw, config)
+Morph --> Pipe : binary_final
+Pipe --> UI : PipelineOutput (ảnh trung gian, T*, thời gian)
+UI -> Metrics : evaluate_against_ground_truth(binary_final, gt)
+Metrics --> UI : IoU, Dice, Accuracy, Precision, Recall
+UI --> User : Hiển thị 5 bước ảnh, biểu đồ Histogram,\nbảng so sánh và nút tải PNG
+@enduml

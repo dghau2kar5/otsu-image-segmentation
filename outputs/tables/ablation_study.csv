@@ -1,0 +1,11 @@
+﻿Image,Stage,Threshold,IoU,Dice,Accuracy_Pct,Components,Runtime_ms
+02_cells_gaussian_noise,1. Otsu gốc,127,0.9489,0.9738,98.99,2092,17.82
+02_cells_gaussian_noise,2. Mean + Otsu,127,0.995,0.9975,99.91,5,57.51
+02_cells_gaussian_noise,3. Median + Otsu,128,0.9985,0.9992,99.97,5,88.49
+02_cells_gaussian_noise,4. Gaussian + Otsu,127,0.9975,0.9987,99.95,5,237.53
+02_cells_gaussian_noise,5. Lọc tối ưu + Otsu + Hình thái,127,0.9975,0.9988,99.95,5,324.91
+03_parts_salt_pepper,1. Otsu gốc,127,0.8677,0.9291,96.0,6383,16.38
+03_parts_salt_pepper,2. Mean + Otsu,124,0.9966,0.9983,99.91,41,182.7
+03_parts_salt_pepper,3. Median + Otsu,127,0.9979,0.999,99.94,7,68.98
+03_parts_salt_pepper,4. Gaussian + Otsu,126,0.9975,0.9987,99.93,6,207.45
+03_parts_salt_pepper,5. Lọc tối ưu + Otsu + Hình thái,127,0.9985,0.9992,99.96,4,219.79

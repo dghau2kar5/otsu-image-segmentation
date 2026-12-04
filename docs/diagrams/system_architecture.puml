@@ -1,0 +1,39 @@
+@startuml
+skinparam componentStyle rectangle
+skinparam backgroundColor white
+skinparam shadowing false
+
+package "Giao diện tương tác (src/app)" {
+  [Streamlit Web UI\n(main_app.py)] as UI
+}
+
+package "Điều phối & Đánh giá (src/pipeline)" {
+  [Segmentation Pipeline\n(segmentation_pipeline.py)] as PIPE
+  [Metrics Evaluator\n(metrics.py)] as METRICS
+}
+
+package "Thuật toán cốt lõi tự cài đặt (src/core)" {
+  [Grayscale\n(grayscale.py)] as GRAY
+  [Spatial Filters\n(filters.py)] as FILT
+  [Histogram\n(histogram.py)] as HIST
+  [Otsu Thresholding\n(otsu.py)] as OTSU
+  [Morphology\n(morphology.py)] as MORPH
+  [Baseline Thresholding\n(thresholding.py)] as BASE
+}
+
+database "Dữ liệu & Kết quả" {
+  folder "data/raw & ground_truth" as DATA
+  folder "outputs/figures & tables" as OUT
+}
+
+UI --> PIPE : Cấu hình & Ảnh đầu vào
+UI --> METRICS : Đánh giá với Ground Truth
+PIPE --> GRAY
+PIPE --> FILT
+PIPE --> OTSU
+PIPE --> BASE
+PIPE --> MORPH
+OTSU --> HIST
+DATA --> UI
+PIPE --> OUT : Thực nghiệm hàng loạt\n(scripts/run_experiments.py)
+@enduml

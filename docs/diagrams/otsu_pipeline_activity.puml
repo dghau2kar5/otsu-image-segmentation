@@ -1,0 +1,27 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+
+start
+:Đọc ảnh đầu vào (RGB/BGR/Grayscale);
+:Chuyển đổi sang ảnh xám 8-bit\nY = 0.299R + 0.587G + 0.114B;
+
+if (Có bật lọc nhiễu tiền xử lý?) then (Có)
+  :Áp dụng lọc không gian\n(Median / Gaussian / Mean);
+else (Không)
+endif
+
+:Tính biểu đồ tần suất h(i) (256 mức xám)\nvà phân bố xác suất p(i) = h(i) / (M * N);
+:Duyệt t = 0..254 tính tích lũy\nomega_0(t), omega_1(t), mu_0(t), mu_1(t);
+:Tính phương sai giữa hai lớp\nsigma_B^2(t) = omega_0 * omega_1 * (mu_0 - mu_1)^2;
+:Chọn ngưỡng tối ưu T* = argmax sigma_B^2(t);
+:Nhị phân hóa ảnh theo ngưỡng T*;
+
+if (Có bật hậu xử lý hình thái học?) then (Có)
+  :Áp dụng Opening / Closing\nvới phần tử cấu trúc SE;
+else (Không)
+endif
+
+:Xuất mặt nạ phân đoạn, biểu đồ\nvà các chỉ số đánh giá (IoU, Dice, Components);
+stop
+@enduml

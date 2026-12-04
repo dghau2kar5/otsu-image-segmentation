@@ -1,0 +1,7 @@
+﻿Image,Custom_Otsu_T,OpenCV_Otsu_T,Threshold_Diff,Mismatch_Pixels,Mismatch_Pct,Custom_ms,OpenCV_ms
+01_coins_bimodal,124,124,0,0,0.0,2.54,78.36
+02_cells_gaussian_noise,127,127,0,0,0.0,3.64,1.21
+03_parts_salt_pepper,45,45,0,0,0.0,4.71,1.1
+04_low_contrast_dark,57,57,0,0,0.0,3.07,93.78
+05_bright_overexposed,189,189,0,0,0.0,3.72,1.06
+06_document_uneven_light,156,156,0,0,0.0,34.19,1.11
